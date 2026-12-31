@@ -3,7 +3,8 @@
 
  <img src="https://img.shields.io/badge/Meteor Client Addon-6f1ab1?logo=meteor&logoColor=white"/>
  <br>
- <img src="https://img.shields.io/badge/minecraft-26.2-green"/>
+ <img src="https://img.shields.io/badge/minecraft-26.4.1-green"/>
+ <img src="https://img.shields.io/badge/minecraft-26.2-darkgreen"/>
  <img src="https://img.shields.io/badge/minecraft-26.1.2-darkgreen"/>
  <img src="https://img.shields.io/badge/minecraft-1.21.11-darkgreen"/>
  <img src="https://img.shields.io/badge/minecraft-1.21.10-darkgreen"/>
@@ -14,7 +15,8 @@ A [Meteor Client](https://github.com/MeteorDevelopment/meteor-client) addon that
 Based on the original [Minehop mod](https://github.com/Plaaasma/minehop-fabric-public).
 
 ## Supported versions: 
-- **Minecraft 26.2** ([latest](https://github.com/njlent/minehop-Meteor-client-addon/releases))
+- **Minecraft 26.4.1** ([latest](https://github.com/njlent/minehop-Meteor-client-addon/releases))
+- **Minecraft 26.2** ([up to v1.2.23](https://github.com/njlent/minehop-Meteor-client-addon/releases/tag/v1.2.23))
 - **Minecraft 26.1.2** ([up to v1.2.22](https://github.com/njlent/minehop-Meteor-client-addon/releases/tag/v1.2.22))
 - **Minecraft 1.21.11** ([up to v1.2.21](https://github.com/njlent/Minehop-Meteor-client-addon/releases/tag/v1.2.21))
 - **Minecraft 1.21.10** ([up to v1.2.1](https://github.com/njlent/minehop-Meteor-client-addon/releases/tag/v1.2.1))
@@ -29,10 +31,10 @@ Based on the original [Minehop mod](https://github.com/Plaaasma/minehop-fabric-p
 ## Installation
 
 ### Prerequisites
-- Minecraft 26.2
-- [Fabric Loader](https://fabricmc.net/use/) 0.19.3+
-- [Fabric API](https://modrinth.com/mod/fabric-api) 0.154.2+26.2+
-- [Meteor Client](https://meteorclient.com/) 26.2-SNAPSHOT
+- Minecraft 26.4.1
+- [Fabric Loader](https://fabricmc.net/use/) 0.20.1+
+- [Fabric API](https://modrinth.com/mod/fabric-api) 0.170.1+26.4.1+
+- [Meteor Client](https://meteorclient.com/) 26.4.1-SNAPSHOT
 - JAVA 25+
 
 
@@ -54,15 +56,19 @@ Based on the original [Minehop mod](https://github.com/Plaaasma/minehop-fabric-p
 3. **Minimal Forward Input**: Use W sparingly - most speed comes from strafing
 4. **Practice**: Bunnyhopping takes practice to master!
 
+### Multiplayer
+Minehop runs entirely on your client, so the server needs no mod or plugin. Servers with an anti-cheat may still detect the movement.
+
 ## Configuration
 
 All settings can be adjusted in the Meteor GUI under Movement > Bunnyhopping:
 
 ### General Settings
 - **Crouch Height Adjustment**: Enable/disable enhanced crouch height adjustment (default: ON)
-  - When enabled: Player height changes from 1.8 blocks (standing) to **1.35 blocks** (crouching)
+  - When enabled: Player height changes from 1.8 blocks (standing) to **1.35 blocks** (crouching), and crouching in the air pulls your feet up
   - When disabled: Vanilla behavior - 1.8 blocks (standing) to **1.5 blocks** (crouching)
   - Enhanced mode provides lower crouch for better movement physics
+  - On servers you don't host, the crouching height stays at 1.5 blocks, because the server would pull you back
 - **Entity Collisions**: Enable/disable player-to-player collisions while bunnyhopping is active (default: ON)
 - **Speed Cap**: Maximum speed multiplier (default: 0.6)
 

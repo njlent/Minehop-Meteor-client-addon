@@ -15,7 +15,7 @@ Minimal Meteor Client addon. Current repo only ships the active bunnyhop path.
 - `src/main/java/net/nerdorg/minehop/config/ConfigWrapper.java` - config holder/bootstrap
 
 ### Mixins
-- `src/main/java/net/nerdorg/minehop/mixin/LivingEntityMixin.java` - movement override
+- `src/main/java/net/nerdorg/minehop/mixin/LivingEntityMixin.java` - movement override and crouch height
 - `src/main/java/net/nerdorg/minehop/mixin/ServerPlayNetworkHandlerMixin.java` - local speed-check relax
 - `src/main/java/net/nerdorg/minehop/mixin/EntityAccessor.java` - world accessor for the movement mixin
 
@@ -24,6 +24,12 @@ Minimal Meteor Client addon. Current repo only ships the active bunnyhop path.
 - `src/main/resources/fabric.mod.json` - addon metadata
 - `src/main/resources/minehop.mixins.json` - enabled mixins
 - `src/main/resources/assets/minehop/logo.png` - icon
+
+## Multiplayer
+
+The addon has to work on servers that don't have it:
+- Movement and crouch height only change for your own player, and for that same player on the integrated server. Other players and mobs stay vanilla, also when you host a world.
+- Don't make the player smaller than on the server. An unmodified server checks each move against its own hitbox and pulls the player back out of gaps that are too low. That is why the 1.35 crouch height is only used when this client runs the server (`MovementUtil.canLowerCrouchHeight`).
 
 ## Removed Legacy Surface
 
