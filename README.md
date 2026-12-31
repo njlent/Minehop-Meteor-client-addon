@@ -56,15 +56,19 @@ Based on the original [Minehop mod](https://github.com/Plaaasma/minehop-fabric-p
 3. **Minimal Forward Input**: Use W sparingly - most speed comes from strafing
 4. **Practice**: Bunnyhopping takes practice to master!
 
+### Multiplayer
+Minehop runs entirely on your client, so the server needs no mod or plugin. Servers with an anti-cheat may still detect the movement.
+
 ## Configuration
 
 All settings can be adjusted in the Meteor GUI under Movement > Bunnyhopping:
 
 ### General Settings
 - **Crouch Height Adjustment**: Enable/disable enhanced crouch height adjustment (default: ON)
-  - When enabled: Player height changes from 1.8 blocks (standing) to **1.35 blocks** (crouching)
+  - When enabled: Player height changes from 1.8 blocks (standing) to **1.35 blocks** (crouching), and crouching in the air pulls your feet up
   - When disabled: Vanilla behavior - 1.8 blocks (standing) to **1.5 blocks** (crouching)
   - Enhanced mode provides lower crouch for better movement physics
+  - On servers you don't host, the crouching height stays at 1.5 blocks, because the server would pull you back
 - **Entity Collisions**: Enable/disable player-to-player collisions while bunnyhopping is active (default: ON)
 - **Speed Cap**: Maximum speed multiplier (default: 0.6)
 

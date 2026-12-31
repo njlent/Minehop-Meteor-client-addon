@@ -52,6 +52,7 @@ public abstract class LivingEntityMixin extends Entity {
     @Shadow public abstract boolean hasEffect(Holder<MobEffect> effect);
     @Shadow public abstract MobEffectInstance getEffect(Holder<MobEffect> effect);
     @Shadow public abstract float getSpeed();
+    @Shadow public abstract float getScale();
 
     public float prevHeadYaw;
     public int stuckArrowTimer;
@@ -59,7 +60,6 @@ public abstract class LivingEntityMixin extends Entity {
 
     private boolean wasOnGround;
     private boolean wasCrouching = false;
-    private static final float STAND_HEIGHT = 1.8f;
     private static final float CROUCH_HEIGHT = 1.35f;
 
     public LivingEntityMixin(EntityType<?> type, Level level) {
@@ -85,8 +85,7 @@ public abstract class LivingEntityMixin extends Entity {
         if (config == null) { return; }
         double speedCap = config.movement.speed_cap;
         if (!config.enabled) { return; }
-        if (this.getType() != EntityTypes.PLAYER) { return; }
-        Player player = (Player)(Object)this;
+        if (!((Object)this instanceof Player player) || !MovementUtil.isOwnPlayer(player)) { return; }
         if (!player.canSimulateMovement()) { return; }
         if (this.isInWater() || this.isInLava() || this.isFallFlying()) { return; }
 
@@ -113,8 +112,10 @@ public abstract class LivingEntityMixin extends Entity {
         if (config.crouch_height_adjustment) {
             boolean isCrouching = this.isShiftKeyDown();
             if (isCrouching && !wasCrouching) {
-                if (entityWorld.noCollision(this, this.getBoundingBox().inflate(0.0, STAND_HEIGHT - CROUCH_HEIGHT, 0.0))) {
-                    this.setPos(this.getX(), this.getY() + (STAND_HEIGHT - CROUCH_HEIGHT), this.getZ());
+                // Pull the feet up by as much as the hitbox shrinks, so that the head stays at the same height.
+                float lift = this.getDimensions(Pose.STANDING).height() - this.getDimensions(Pose.CROUCHING).height();
+                if (entityWorld.noCollision(this, this.getBoundingBox().inflate(0.0, lift, 0.0))) {
+                    this.setPos(this.getX(), this.getY() + lift, this.getZ());
                 }
             }
             wasCrouching = isCrouching;
@@ -268,14 +269,16 @@ public abstract class LivingEntityMixin extends Entity {
         return optimalAngle;
     }
 
-    @Override
-    public EntityDimensions getDimensions(Pose pose) {
-        EntityDimensions original = super.getDimensions(pose);
+    @Inject(method = "getDimensions", at = @At("RETURN"), cancellable = true)
+    private void lowerCrouchHeight(Pose pose, CallbackInfoReturnable<EntityDimensions> cir) {
+        if (pose != Pose.CROUCHING) { return; }
+        var config = ConfigWrapper.config;
+        if (config == null || !config.enabled || !config.crouch_height_adjustment) { return; }
+        if (!((Object)this instanceof Player player) || !MovementUtil.canLowerCrouchHeight(player)) { return; }
 
-        if (ConfigWrapper.config != null && ConfigWrapper.config.crouch_height_adjustment && this.isShiftKeyDown()) {
-            return EntityDimensions.scalable(original.width(), CROUCH_HEIGHT);
-        }
-        return original;
+        EntityDimensions original = cir.getReturnValue();
+        float height = CROUCH_HEIGHT * this.getScale();
+        cir.setReturnValue(new EntityDimensions(original.width(), height, height * 0.85F, original.attachments(), original.fixed()));
     }
 
     @Inject(method = "jumpFromGround", at = @At("HEAD"), cancellable = true)
@@ -283,6 +286,7 @@ public abstract class LivingEntityMixin extends Entity {
         var config = ConfigWrapper.config;
         if (config == null) { return; }
         if (!config.enabled) { return; }
+        if (!((Object)this instanceof Player player) || !MovementUtil.isOwnPlayer(player)) { return; }
 
         Vec3 vecFin = this.getDeltaMovement();
         double yVel = this.getJumpPower();
