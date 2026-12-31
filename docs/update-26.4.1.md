@@ -37,3 +37,14 @@ Verification:
   - With turning, they differ by less than 0.001 blocks. With the 26.2 sine formula put back for the test, the difference drops to less than 1e-15 blocks.
 - The collision toggle and player sizes match 26.2. The server accepts moves of 15 and 40 blocks in one tick, on foot and in a boat, with its movement checks enabled for the singleplayer owner.
 - Not tested: multiplayer servers, and gliding with an elytra.
+
+Follow-up: hitboxes and multiplayer
+
+- The crouch height adjustment replaced the size of every living entity, also with the module off. It now only changes the crouching pose of your own player while Bunnyhopping is on. Everything else keeps its vanilla size: swimming, crawling and gliding players, baby mobs, slimes, and other players.
+- On servers you don't host, crouching keeps the vanilla height of 1.5 blocks. With 1.35 blocks, unmodified servers pulled the player back at low ceilings.
+- Hosting a world no longer applies Minehop's movement to guests, and the module no longer changes how mobs jump.
+- Singleplayer movement was recorded again and is identical to the version before this change, apart from the vanilla crouch height with the module or the option off.
+- Tested as a guest in a world hosted by a second client without Minehop or Meteor, with that server's movement checks active:
+  - No pull-backs while bunnyhopping, strafing, crouching, crawling, swimming, gliding, or jumping under low ceilings. Before, the player was pulled back at low ceilings and got stuck in 1 block gaps.
+  - Random jumping and sneaking between low ceilings gave 2 pull-backs in 3600 ticks with the module on, and none in 3150 ticks with it off. In the traced case, the server had stood the player up one tick before the client did.
+- Not tested: dedicated servers, Paper, anti-cheat plugins, and guests in a world hosted with Minehop.
